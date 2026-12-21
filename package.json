@@ -1,0 +1,24 @@
+{
+  "name": "petnet",
+  "version": "1.0.0",
+  "description": "PetNet: landing de una protectora de animales con formulario de adopción y página de gracias (Electron + MongoDB)",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "init-db": "node scripts/init-db.js",
+    "imagenes": "node scripts/descargar-imagenes.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "author": "Dani",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "mongodb": "^7.10.0"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0"
+  }
+}

@@ -1,0 +1,159 @@
+/* Fuentes */
+@font-face { font-family: "Schibsted Grotesk"; src: url("../fonts/schibsted-grotesk-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("../fonts/schibsted-grotesk-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("../fonts/schibsted-grotesk-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("../fonts/schibsted-grotesk-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+
+/* Variables */
+:root {
+  --tinta: #0a0a0a;
+  --blanco: #ffffff;
+  --verde: #00a86b;
+  --verde-oscuro: #00754a;
+  --rosa: #ffd6e0;
+  --rosa-oscuro: #ffbccd;
+  --gris: #e6e6e6;
+  --gris-linea: #cfcfcf;
+  --texto-suave: #3d3d3d;
+  --error: #c4231a;
+  --linea: 2px solid var(--tinta);
+  --margen: max(5vw, 16px);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; font: 400 16.5px/1.55 "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif; color: var(--tinta); background: var(--blanco); overflow-x: clip; }
+img { display: block; max-width: 100%; }
+h1, h2, h3 { font-weight: 800; line-height: 1.02; letter-spacing: -0.02em; margin: 0; }
+h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); }
+h3 { font-size: 1.85rem; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* Botones */
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .85rem 1.75rem; border: 0; border-radius: 0; background: var(--tinta); color: var(--blanco); font-family: inherit; font-weight: 700; font-size: 1rem; text-decoration: none; cursor: pointer; transition: background .15s; }
+.boton:hover { background: #2a2a2a; }
+.boton:disabled { opacity: .6; cursor: wait; }
+.boton-pequeno { min-height: 44px; padding: .55rem 1.2rem; background: var(--verde); font-size: .95rem; }
+.boton-pequeno:hover { background: var(--verde-oscuro); }
+.boton-secundario { width: 100%; background: var(--rosa); color: var(--tinta); }
+.boton-secundario:hover { background: var(--rosa-oscuro); }
+.boton-ancho { width: 100%; font-size: 1.05rem; }
+
+/* Cabecera */
+.cabecera { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .85rem var(--margen); background: var(--blanco); border-bottom: var(--linea); }
+.logo { display: inline-flex; align-items: center; gap: .6rem; font-weight: 800; font-size: 1.4rem; text-decoration: none; letter-spacing: -0.02em; margin: 0; }
+.cabecera nav { display: flex; gap: 1.75rem; align-items: center; }
+.cabecera nav a:not(.boton) { text-decoration: none; font-weight: 500; }
+.cabecera nav a:not(.boton):hover { color: var(--verde-oscuro); }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); border-bottom: var(--linea); }
+.hero-texto { display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; padding: clamp(2.5rem, 6vw, 4.5rem) var(--margen); }
+.hero h1 { font-size: clamp(3rem, 7vw, 5.5rem); line-height: .96; letter-spacing: -0.035em; }
+.hero-intro { font-size: 1.18rem; max-width: 33rem; margin: 0 0 1.75rem; color: var(--texto-suave); }
+.hero-lateral { display: flex; flex-direction: column; border-left: var(--linea); }
+.hero-lateral img { width: 100%; height: clamp(260px, 32vw, 420px); object-fit: cover; background: var(--gris); }
+.hero-datos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: var(--linea); flex: 1; }
+.hero-datos div { padding: 1.5rem; display: flex; flex-direction: column; justify-content: flex-end; }
+.hero-datos strong { font-size: clamp(2rem, 3.5vw, 2.6rem); font-weight: 800; line-height: 1; }
+.hero-datos span { font-size: .92rem; }
+.dato-rosa { background: var(--rosa); }
+.dato-verde { background: var(--verde); color: var(--blanco); border-left: var(--linea); }
+
+/* Secciones */
+.banda { padding: clamp(3.5rem, 7vw, 5.5rem) var(--margen); }
+.contenido { max-width: 1240px; margin: 0 auto; }
+.banda h2 { margin-bottom: 2.25rem; }
+
+/* Fichas de animales */
+.rejilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: var(--linea); border-left: var(--linea); }
+.tarjeta { display: flex; flex-direction: column; border-right: var(--linea); border-bottom: var(--linea); background: var(--blanco); }
+.tarjeta-foto { aspect-ratio: 4 / 3; background: var(--gris); border-bottom: var(--linea); overflow: hidden; }
+.tarjeta-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.tarjeta:hover .tarjeta-foto img { transform: scale(1.03); }
+.tarjeta-cuerpo { display: flex; flex-direction: column; gap: .9rem; padding: 1.4rem; flex: 1; }
+.ficha { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--gris-linea); }
+.ficha div { padding: .45rem 0; border-bottom: 1px solid var(--gris-linea); }
+.ficha dt { font-size: .78rem; color: #5a5a5a; }
+.ficha dd { margin: 0; font-weight: 700; font-size: .95rem; }
+.tarjeta-descripcion { margin: 0; color: var(--texto-suave); flex: 1; }
+
+/* Cómo adoptar */
+.banda-como { background: var(--rosa); border-top: var(--linea); border-bottom: var(--linea); }
+.pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: var(--linea); background: var(--blanco); }
+.pasos li { padding: 1.75rem; }
+.pasos li + li { border-left: var(--linea); }
+.pasos svg { width: 44px; height: 44px; fill: none; stroke: var(--verde); stroke-width: 3; stroke-linecap: square; stroke-linejoin: miter; margin-bottom: 1rem; }
+.pasos h3 { margin-bottom: .4rem; }
+.pasos p { margin: 0; color: var(--texto-suave); }
+
+/* Formulario */
+.seccion-formulario { border-bottom: var(--linea); }
+.formulario-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.formulario-lateral { display: flex; flex-direction: column; background: var(--verde); color: var(--blanco); padding: clamp(2.5rem, 6vw, 4.5rem) var(--margen) 0; }
+.formulario-lateral img { flex: 1; width: calc(100% + 2 * var(--margen)); max-width: none; min-height: 280px; margin: 2.5rem calc(-1 * var(--margen)) 0; object-fit: cover; border-top: var(--linea); background: var(--verde-oscuro); }
+.formulario-lateral h2 { margin-bottom: 1rem; }
+.formulario-lateral p { margin: 0; font-size: 1.12rem; max-width: 28rem; }
+.formulario { padding: clamp(2rem, 5vw, 3.5rem) var(--margen); border-left: var(--linea); }
+.campo { display: flex; flex-direction: column; margin: 0 0 1.15rem; border: 0; padding: 0; }
+.fila { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+label, legend { font-weight: 700; font-size: .92rem; margin-bottom: .45rem; padding: 0; }
+.opcional { font-weight: 400; color: #5a5a5a; }
+input[type="text"], input[type="email"], input[type="tel"], select, textarea { min-height: 48px; padding: .75rem .9rem; border: var(--linea); border-radius: 0; font-family: inherit; font-weight: 400; font-size: 1rem; color: var(--tinta); background: var(--blanco); }
+input::placeholder, textarea::placeholder { color: #8a8a8a; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--verde); box-shadow: inset 0 0 0 1px var(--verde); }
+textarea { resize: vertical; }
+.opciones-vivienda { display: flex; flex-wrap: wrap; }
+.chip { margin: 0; cursor: pointer; }
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip span { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1.15rem; border: var(--linea); margin: 0 -2px -2px 0; font-weight: 500; transition: background .15s; }
+.chip input:checked + span { background: var(--tinta); color: var(--blanco); }
+.chip input:focus-visible + span { outline: 3px solid var(--verde); outline-offset: 2px; position: relative; }
+.casilla { display: flex; gap: .7rem; align-items: flex-start; font-weight: 400; color: var(--texto-suave); cursor: pointer; }
+.casilla input { width: 20px; height: 20px; margin-top: .15rem; accent-color: var(--verde); flex: none; }
+.invalido { border-color: var(--error) !important; background: #fff5f5 !important; }
+.error { color: var(--error); font-size: .85rem; font-weight: 500; min-height: 1.1em; margin-top: .35rem; }
+.error-general { text-align: center; }
+
+/* Pie */
+.pie { background: var(--tinta); color: #c9c9c9; font-size: .92rem; padding: 3.5rem var(--margen) 1.5rem; }
+.pie-columnas { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid #333333; }
+.pie .logo { color: var(--blanco); margin-bottom: 1rem; }
+.pie-marca p:last-child { max-width: 24rem; }
+.pie h4 { margin: 0 0 .8rem; color: var(--blanco); font-size: 1rem; font-weight: 700; }
+.pie p { margin: 0 0 .8rem; }
+.pie ul { list-style: none; margin: 0; padding: 0; }
+.pie li + li { margin-top: .45rem; }
+.pie a:not(.logo) { color: #c9c9c9; text-decoration: none; }
+.pie a:not(.logo):hover { color: var(--blanco); text-decoration: underline; }
+.pie-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; padding-top: 1.25rem; font-size: .82rem; color: #8f8f8f; }
+.pie-legal p { margin: 0; }
+
+/* Página de gracias */
+.pagina-gracias { min-height: 100vh; display: grid; place-items: center; padding: 2rem 16px; background: var(--rosa); }
+.tarjeta-gracias { width: min(100%, 560px); background: var(--blanco); border: var(--linea); padding: clamp(1.75rem, 5vw, 3rem); }
+.gracias-foto { height: 220px; margin: calc(-1 * clamp(1.75rem, 5vw, 3rem)) 0 1.75rem; width: calc(100% + 2 * clamp(1.75rem, 5vw, 3rem)); margin-left: calc(-1 * clamp(1.75rem, 5vw, 3rem)); border-bottom: var(--linea); background: var(--gris); overflow: hidden; }
+.gracias-foto img { width: 100%; height: 100%; object-fit: cover; }
+.logo-gracias { margin-bottom: 1.5rem; font-size: 1.2rem; }
+.tarjeta-gracias h1 { font-size: clamp(2.2rem, 5vw, 3rem); margin-bottom: 1rem; }
+.tarjeta-gracias > p { color: var(--texto-suave); font-size: 1.05rem; }
+.gracias-pasos { margin: 1.5rem 0 2rem; padding: 1.1rem 1.1rem 1.1rem 2.4rem; border: var(--linea); background: var(--blanco); color: var(--texto-suave); }
+.gracias-pasos li + li { margin-top: .4rem; }
+.gracias-pasos strong { color: var(--tinta); }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .pie-columnas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero, .formulario-wrap { grid-template-columns: minmax(0, 1fr); }
+  .hero-lateral { border-left: 0; border-top: var(--linea); }
+  .formulario { border-left: 0; border-top: var(--linea); }
+  .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pasos { grid-template-columns: minmax(0, 1fr); }
+  .pasos li + li { border-left: 0; border-top: var(--linea); }
+}
+@media (max-width: 600px) {
+  .cabecera nav a:not(.boton) { display: none; }
+  .rejilla, .fila, .pie-columnas { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetNet · Protectora de animales</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <a href="#inicio" class="logo"><img src="../img/logo.svg" alt="" width="36" height="36">PetNet</a>
+    <nav>
+      <a href="#animales">Animales</a>
+      <a href="#como">Cómo adoptar</a>
+      <a href="#adoptar" class="boton boton-pequeno">Solicitar adopción</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="hero-texto">
+        <h1>Adopta.<br>No compres.</h1>
+        <div>
+          <p class="hero-intro">Todos nuestros animales salen vacunados, desparasitados, con chip y con su cartilla al día. Tú solo pones el sofá.</p>
+          <a href="#animales" class="boton">Ver animales</a>
+        </div>
+      </div>
+      <div class="hero-lateral">
+        <img src="../img/hero.jpg" alt="Una persona sujeta en brazos a un perro adoptado">
+        <div class="hero-datos">
+          <div class="dato-rosa"><strong>+250</strong><span>adopciones desde 2019</span></div>
+          <div class="dato-verde"><strong>72 h</strong><span>para responder tu solicitud</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="animales" class="banda">
+      <div class="contenido">
+        <h2>Fichas de adopción</h2>
+        <div id="lista-animales" class="rejilla"></div>
+      </div>
+    </section>
+
+    <section id="como" class="banda banda-como">
+      <div class="contenido">
+        <h2>Cómo adoptar</h2>
+        <ol class="pasos">
+          <li>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="12"/><path d="M29 29l11 11"/></svg>
+            <h3>Elige</h3><p>Conoce a los animales y elige al que mejor encaje con tu vida.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="3"/><path d="M17 17h14M17 24h14M17 31h8"/></svg>
+            <h3>Solicita</h3><p>Rellena el formulario de adopción. Te llevará un minuto.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 41s-15-8.5-15-19a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 10.5-15 19-15 19z"/></svg>
+            <h3>Conócelo</h3><p>Te llamamos para que vengas a conocerlo en persona.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="adoptar" class="seccion-formulario">
+      <div class="formulario-wrap">
+        <div class="formulario-lateral">
+          <h2>Solicitud de adopción</h2>
+          <p>Rellénala en un minuto. Revisamos cada solicitud a mano y te llamamos para concertar una visita.</p>
+          <img src="../img/paseo.jpg" alt="Perro paseando con su correa">
+        </div>
+
+        <form id="formulario" class="formulario" novalidate>
+          <div class="campo">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" required minlength="2" maxlength="80" placeholder="Laura García" autocomplete="name">
+            <small class="error" data-para="nombre"></small>
+          </div>
+
+          <div class="fila">
+            <div class="campo">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required placeholder="laura@correo.com" autocomplete="email">
+              <small class="error" data-para="email"></small>
+            </div>
+            <div class="campo">
+              <label for="telefono">Teléfono</label>
+              <input type="tel" id="telefono" name="telefono" required pattern="[0-9 +]{9,15}" placeholder="600 123 456" autocomplete="tel">
+              <small class="error" data-para="telefono"></small>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="animal">¿A quién quieres adoptar?</label>
+            <select id="animal" name="animal" required>
+              <option value="">Selecciona un animal</option>
+            </select>
+            <small class="error" data-para="animal"></small>
+          </div>
+
+          <fieldset class="campo">
+            <legend>Tipo de vivienda</legend>
+            <div class="opciones-vivienda">
+              <label class="chip"><input type="radio" name="vivienda" value="piso" checked><span>Piso</span></label>
+              <label class="chip"><input type="radio" name="vivienda" value="casa"><span>Casa</span></label>
+              <label class="chip"><input type="radio" name="vivienda" value="casa con jardín"><span>Casa con jardín</span></label>
+            </div>
+          </fieldset>
+
+          <div class="campo">
+            <label for="mensaje">Cuéntanos sobre ti <span class="opcional">(opcional)</span></label>
+            <textarea id="mensaje" name="mensaje" rows="4" maxlength="1000" placeholder="¿Has tenido mascotas antes? ¿Cuánto tiempo pasas en casa?"></textarea>
+          </div>
+
+          <div class="campo">
+            <label class="casilla"><input type="checkbox" id="acepto" name="acepto" required> Acepto que la protectora me contacte para gestionar la adopción.</label>
+            <small class="error" data-para="acepto"></small>
+          </div>
+
+          <p id="error-general" class="error error-general"></p>
+          <button type="submit" class="boton boton-ancho" id="enviar">Enviar solicitud</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="pie-columnas">
+      <div class="pie-marca">
+        <p class="logo"><img src="../img/logo.svg" alt="" width="36" height="36">PetNet</p>
+        <p>Asociación protectora de animales sin ánimo de lucro. Rescatamos, cuidamos y buscamos familia a perros, gatos y conejos abandonados.</p>
+      </div>
+      <div>
+        <h4>Visítanos</h4>
+        <p>Camino del Refugio, 14<br>28860 Paracuellos de Jarama, Madrid</p>
+        <p>Martes a sábado, 10:00–14:00 y 17:00–19:30<br>Domingos, 10:00–14:00</p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <p>Teléfono: 910 000 000<br>WhatsApp: 600 000 000<br>hola@petnet.es</p>
+      </div>
+      <div>
+        <h4>La protectora</h4>
+        <ul>
+          <li><a href="#animales">Animales en adopción</a></li>
+          <li><a href="#como">Cómo adoptar</a></li>
+          <li><a href="#adoptar">Solicitar adopción</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie-legal">
+      <p>© 2026 PetNet · Aviso legal · Política de privacidad · Cookies</p>
+    </div>
+  </footer>
+
+  <script src="../js/animales.js"></script>
+  <script src="../js/landing.js"></script>
+</body>
+</html>
